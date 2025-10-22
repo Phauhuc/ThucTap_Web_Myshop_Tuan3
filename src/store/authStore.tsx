@@ -141,7 +141,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       const users = readUsersFromStorage();
       const key = String(emailOrUsername || "").toLowerCase();
       const updated = users.map((u) =>
-        ((u.email || "").toLowerCase() === key || (u.username || "").toLowerCase() === key) ? { ...u, role: "admin" } : u
+        ((u.email || "").toLowerCase() === key || (u.username || "").toLowerCase() === key) ? { ...u, role: "admin" as const } : u
       );
       localStorage.setItem(USERS_KEY, JSON.stringify(updated));
       set({ users: updated });
